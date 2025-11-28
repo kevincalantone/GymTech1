@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Excluir Usuário</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <style>
+            /* Reset básico */
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: "Segoe UI", Arial, sans-serif;
+            }
+
+            body {
+                background: linear-gradient(135deg, #1f1f1f, #333333);
+                color: #ffffff;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                padding: 30px;
+            }
+
+            h2 {
+                font-size: 2.0rem;
+                margin-bottom: 30px;
+                text-align: center;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                color: #f4f4f4;
+                border-bottom: 3px solid #ffcc00; /* Linha de destaque amarela */
+                padding-bottom: 10px;
+            }
+            
+            /* Estilo para o Contêiner do Formulário */
+            .form-container {
+                background-color: #333; /* Fundo mais claro para contraste */
+                padding: 40px;
+                border-radius: 10px;
+                box-shadow: 0 8px 15px rgba(0,0,0,0.5);
+                width: 100%;
+                max-width: 400px;
+            }
+            
+            .warning-message {
+                color: #ffcc00;
+                background-color: #444;
+                padding: 10px;
+                border-radius: 5px;
+                margin-bottom: 20px;
+                font-size: 0.9rem;
+                border-left: 4px solid #ffcc00;
+            }
+
+            label {
+                display: block;
+                margin-top: 15px;
+                margin-bottom: 5px;
+                font-weight: bold;
+                color: #ffcc00; /* Labels em amarelo */
+            }
+
+            input[type="text"] {
+                width: 100%;
+                padding: 10px;
+                margin-bottom: 10px;
+                border: 1px solid #555;
+                border-radius: 5px;
+                background-color: #444;
+                color: #fff;
+                font-size: 1rem;
+            }
+            
+            input[type="text"]:focus {
+                border-color: #ffcc00;
+                outline: none;
+            }
+
+            .buttons {
+                display: flex;
+                justify-content: space-between;
+                margin-top: 20px;
+            }
+            
+            .delete-btn, .reset-btn { /* Alterado para delete-btn */
+                text-decoration: none;
+                color: #fff; /* Texto branco no botão de exclusão */
+                padding: 10px 20px;
+                border: none;
+                border-radius: 5px;
+                font-weight: bold;
+                font-size: 1rem;
+                cursor: pointer;
+                box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+                transition: 0.3s;
+                width: 48%; 
+            }
+            
+            /* Estilo específico para o botão de Exclusão (Vermelho) */
+            .delete-btn {
+                background: #cc0000; /* Vermelho forte para indicar perigo */
+            }
+
+            .reset-btn {
+                background: #ffcc00; /* Botão Limpar mantido em amarelo */
+                color: #111;
+            }
+
+            .delete-btn:hover {
+                background: #ff3333;
+                transform: translateY(-2px);
+                box-shadow: 0 5px 10px rgba(0,0,0,0.4);
+            }
+            
+            .reset-btn:hover {
+                background: #ffdf4d;
+                transform: translateY(-2px);
+                box-shadow: 0 5px 10px rgba(0,0,0,0.4);
+            }
+
+        </style>
+    </head>
+    <body>
+        <div class="form-container">
+            <h2>Excluir Usuário</h2>
+            <p class="warning-message">
+                ❗ Atenção: A exclusão é permanente. Confirme o ID do usuário que deseja remover.
+            </p>
+
+            <form method="post" action="excluir.jsp">
+
+                <label for="id">ID do Usuário a Excluir:</label>
+                <input type="text" id="id" name="id-user" required>
+
+                <div class="buttons">
+                    <button type="submit" class="delete-btn">Excluir</button>
+                    <button type="reset" class="reset-btn">Limpar</button>
+                </div>
+
+            </form>
+        </div>
+    </body>
+</html>

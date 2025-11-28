@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>GYM TECH | Consultar Agendamentos</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="../css/style.css"> 
+        <style>
+            .list-card {
+                width: 95%;
+                max-width: 1000px;
+                margin: 30px auto;
+                padding: 20px;
+                background: rgba(40, 40, 40, 0.95);
+                border-radius: 10px;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+            }
+            .agenda-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 20px;
+            }
+            .agenda-table th, .agenda-table td {
+                padding: 12px 15px;
+                text-align: left;
+                border-bottom: 1px solid #444;
+            }
+            .agenda-table th {
+                background-color: #17a2b8; /* Azul Ciano */
+                color: #fff;
+                font-weight: bold;
+                text-transform: uppercase;
+            }
+            .agenda-table tr:nth-child(even) {
+                background-color: #333;
+            }
+            .agenda-table tr:hover {
+                background-color: #444;
+            }
+            .status-confirmado {
+                color: #5cb85c; /* Verde */
+                font-weight: bold;
+            }
+            .back-link {
+                margin-top: 20px;
+                display: block;
+                color: #ccc;
+                text-decoration: none;
+            }
+            .back-link:hover {
+                color: #fff;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="main-menu-container">
+            <h1>Consultar Agendamentos</h1>
+            <p class="subtitle">Lista de todos os horários agendados (futuros).</p>
+
+            <div class="list-card">
+                <table class="agenda-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Usuário (ID)</th>
+                            <th>Atividade (ID)</th>
+                            <th>Data e Hora</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>101 (João Silva)</td>
+                            <td>5 (Pilates)</td>
+                            <td>2025-11-25 18:00</td>
+                            <td class="status-confirmado">Confirmado</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>105 (Maria Costa)</td>
+                            <td>2 (Funcional)</td>
+                            <td>2025-11-26 07:00</td>
+                            <td class="status-confirmado">Confirmado</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>102 (Pedro Souza)</td>
+                            <td>5 (Pilates)</td>
+                            <td>2025-11-26 18:00</td>
+                            <td>Pendente</td>
+                        </tr>
+                        </tbody>
+                </table>
+            </div>
+            <a href="../index.html" class="back-link">← Voltar ao Menu Principal</a>
+        </div>
+    </body>
+</html>

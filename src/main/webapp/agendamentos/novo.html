@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>GYM TECH | Agendar Horário</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="../css/style.css"> 
+        <style>
+            /* Estilos específicos para o formulário (reutilizando e ajustando) */
+            .form-card {
+                max-width: 600px;
+                margin: 30px auto;
+                padding: 30px;
+                background: rgba(40, 40, 40, 0.95);
+                border-radius: 10px;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+            }
+            .form-group {
+                margin-bottom: 20px;
+                text-align: left;
+            }
+            label {
+                display: block;
+                margin-bottom: 8px;
+                font-weight: bold;
+                color: #17a2b8; /* Azul Ciano */
+            }
+            input[type="number"], input[type="datetime-local"], select {
+                width: 100%;
+                padding: 12px;
+                border: 1px solid #555;
+                border-radius: 5px;
+                background-color: #333;
+                color: #fff;
+                font-size: 1rem;
+            }
+            .btn-submit {
+                display: block;
+                width: 100%;
+                padding: 15px;
+                background-color: #17a2b8; /* Azul Ciano - Cor de Gestão */
+                color: white;
+                border: none;
+                border-radius: 5px;
+                font-size: 1.1rem;
+                cursor: pointer;
+                transition: background-color 0.3s;
+                font-weight: bold;
+            }
+            .btn-submit:hover {
+                background-color: #21b0c6;
+            }
+            .back-link {
+                margin-top: 20px;
+                display: block;
+                color: #ccc;
+                text-decoration: none;
+            }
+            .back-link:hover {
+                color: #fff;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="main-menu-container">
+            <h1>Agendar Horário/Turma</h1>
+            <p class="subtitle">Preencha os dados do agendamento (Usuário, Atividade e Hora).</p>
+
+            <div class="form-card">
+                <form action="/seuApp/AgendamentoServlet" method="POST"> 
+                    
+                    <div class="form-group">
+                        <label for="id_usuario">ID do Usuário (Cliente):</label>
+                        <input type="number" id="id_usuario" name="id_usuario" required min="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="id_atividade">ID da Atividade (Aula):</label>
+                        <input type="number" id="id_atividade" name="id_atividade" required min="1">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="data_hora">Data e Hora do Agendamento:</label>
+                        <input type="datetime-local" id="data_hora" name="data_hora" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="status">Status Inicial:</label>
+                        <select id="status" name="status">
+                            <option value="Confirmado" selected>Confirmado</option>
+                            <option value="Pendente">Pendente</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-submit">📅 Confirmar Agendamento</button>
+                </form>
+            </div>
+            <a href="../index.html" class="back-link">← Voltar ao Menu Principal</a>
+        </div>
+    </body>
+</html>

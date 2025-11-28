@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>GYM TECH | Menu Principal</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css"> 
+
+        <style>
+            /* Estilos específicos para o Menu Principal */
+            
+            /* Corpo e Fundo */
+            body {
+                background: #343a40; /* Fundo escuro para contraste */
+                color: var(--text-color);
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                padding: 20px;
+            }
+
+            /* Contêiner Principal */
+            .container {
+                width: 95%;
+                max-width: 1100px; 
+                padding: 30px;
+                background: #212529; /* Card escuro para contraste */
+                border-radius: 12px;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5); 
+                text-align: center;
+            }
+
+            h1 {
+                font-size: 2.5rem; 
+                margin-bottom: 5px;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                color: var(--primary-color); /* Amarelo */
+                border-bottom: 3px solid var(--primary-color);
+                padding-bottom: 15px;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+                margin-bottom: 30px;
+                color: #ccc;
+                font-weight: 300; 
+            }
+            
+            /* Novo Container: Gerencia o layout das colunas */
+            .sections-wrapper {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr); /* 3 Colunas iguais por padrão */
+                gap: 20px; /* Espaço entre as colunas */
+                margin-top: 30px;
+                text-align: left;
+            }
+
+            /* Estilo para cada "aba" (card de seção) */
+            .section-card {
+                padding: 20px;
+                background: #343a40; /* Card de seção escuro */
+                border-radius: 8px;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+                display: flex; 
+                flex-direction: column;
+                min-height: 280px; 
+            }
+            
+            /* Título da Seção */
+            .section-card .section-title {
+                font-size: 1.3rem;
+                color: var(--primary-color); /* Amarelo */
+                margin-top: 0; 
+                margin-bottom: 15px;
+                text-align: center;
+                border-bottom: 2px solid var(--primary-color); /* Linha amarela */
+                padding-bottom: 10px;
+                font-weight: 700;
+            }
+
+            /* Links do Menu - Todos Amarelos */
+            .menu-link { 
+                margin: 10px 0; 
+            }
+
+            .menu-link a {
+                text-decoration: none;
+                color: var(--text-color); /* Texto escuro */
+                background: var(--primary-color); /* Amarelo */
+                padding: 15px 15px; 
+                border-radius: 6px;
+                font-weight: bold;
+                font-size: 1rem;
+                box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+                transition: 0.3s;
+                display: block; 
+                text-align: center; /* Centraliza o texto do botão */
+            }
+            
+            .menu-link a:hover {
+                background: #e0a800; /* Amarelo mais escuro */
+                transform: translateY(-2px); 
+            }
+
+            /* --- RESPONSIVIDADE --- */
+            
+            /* Tablets (950px e abaixo) -> 2 Colunas */
+            @media (max-width: 950px) {
+                .sections-wrapper {
+                    grid-template-columns: repeat(2, 1fr); 
+                }
+                .gestao-section {
+                    grid-column: 1 / -1; 
+                }
+                .container {
+                    max-width: 750px;
+                }
+            }
+
+            /* Mobile (600px e abaixo) -> 1 Coluna */
+            @media (max-width: 600px) {
+                .sections-wrapper {
+                    grid-template-columns: 1fr; 
+                }
+                .container {
+                    max-width: 95%;
+                    padding: 20px;
+                }
+                .gestao-section {
+                    grid-column: auto;
+                }
+            }
+        </style>
+
+    </head>
+    <body>
+        
+        <div class="container">
+            
+            <h1>Gym Tech</h1>
+            <p class="subtitle">Selecione uma opção do sistema</p>
+            
+            <div class="sections-wrapper">
+            
+                <!-- SEÇÃO 1: GERENCIAR USUÁRIOS -->
+                <div class="section-card user-section">
+                    <h3 class="section-title">Gerenciar Usuários (Clientes)</h3>
+
+                    <div class="menu-link">
+                        <a href="cadastro/cadastro_form.jsp"> ✅ Cadastra-se </a>
+                    </div>
+                    
+                    <div class="menu-link">
+                        <a href="consultar_cadastro/consultar.html"> 🔍 Consultar Cadastro </a>
+                    </div>
+                    
+                    <div class="menu-link">
+                        <a href="excluir_cadastro/excluir.html"> 🗑️ Excluir Cadastro </a>
+                    </div>
+                </div>
+                
+                <!-- SEÇÃO 2: GERENCIAR PLANOS -->
+                <div class="section-card planos-section">
+                    <h3 class="section-title">Gerenciar Planos (Admin)</h3>
+
+                    <div class="menu-link">
+                        <a href="cadastro/cadastro_plano.html"> ➕ Novo Plano </a>
+                    </div>
+                    
+                    <div class="menu-link">
+                        <a href="consultar_plano/consultar_plano.html"> ⚙️ Consultar/Gerenciar Planos</a>
+                    </div>
+                    
+                    <!-- Links adicionais para padronizar o tamanho do card -->
+                    <div class="menu-link" style="visibility: hidden; height: 1rem;"></div> 
+                    <div class="menu-link" style="visibility: hidden; height: 1rem;"></div>
+
+                </div>
+                
+                <!-- SEÇÃO 3: ATIVIDADES E AGENDAMENTOS -->
+                <div class="section-card gestao-section">
+                    <h3 class="section-title">Gestão de Atividades e Agendamentos</h3>
+
+                    <div class="menu-link">
+                        <a href="atividades/cadastro.html"> 🏋️ Cadastrar Atividade/Aula </a>
+                    </div>
+                    
+                    <div class="menu-link">
+                        <a href="agendamentos/novo.html"> 📅 Agendar Horário/Turma </a>
+                    </div>
+                    
+                    <div class="menu-link">
+                        <a href="agendamentos/listar.html"> 📋 Consultar Agendamentos </a>
+                    </div>
+                    
+                </div>
+                
+            </div>
+            
+        </div>
+    </body>
+</html>
