@@ -1,0 +1,97 @@
+O projeto GymTech1 é uma aplicação web desenvolvida em Java utilizando a plataforma Jakarta EE (anteriormente Java EE), com foco na gestão de uma academia. A aplicação permite o gerenciamento de usuários, planos, atividades e agendamentos, utilizando JavaServer Pages (JSP) para a camada de visualização e JDBC para a persistência de dados em um banco de dados MySQL.
+
+ 
+
+Objetivo: Fornecer uma visão clara da arquitetura, das tecnologias utilizadas e da funcionalidade do código para facilitar a integração de novos desenvolvedores.
+
+ 
+
+2. Arquitetura do Sistema
+
+O sistema adota uma arquitetura em camadas, seguindo o padrão Model-View-Controller (MVC), embora com uma implementação simplificada e acoplada:
+
+2.1. Estrutura de Diretórios
+
+A estrutura do projeto segue o padrão Maven para aplicações web (`war`):
+
+ 
+
+```
+
+GymTech1/
+
+├── pom.xml
+
+└── src/
+
+   └── main/
+
+       ├── java/
+
+       │   ├── com.mycompany.gymtech1/ (Configurações Jakarta EE)
+
+       │   ├── config/
+
+       │   │   └── ConectaBanco.java (Conexão JDBC)
+
+       │   ├── model/
+
+       │   │   └── DAO/ (Classes de Acesso a Dados)
+
+       │   └── modelJ/ (Classes de Entidade/POJOs)
+
+       └── webapp/ (Conteúdo Web)
+
+           ├── WEB-INF/
+
+           ├── agendamentos/
+
+           ├── alterar_cadastro/
+
+           ├── atividades/
+
+           ├── cadastro/
+
+           ├── consultar_cadastro/
+
+           ├── consultar_plano/
+
+           ├── excluir_cadastro/
+
+           ├── index.html
+
+           └── style.css
+
+```
+
+ 
+
+ 
+
+3. Tecnologias Utilizadas
+
+ 
+
+| Tecnologia | Função |
+
+- Java - Linguagem de programação principal. |
+
+- Jakarta EE - Plataforma para desenvolvimento de aplicações empresariais. |
+
+- Maven - Gerenciamento de dependências e construção do projeto. |
+
+- MySQL - Banco de dados relacional. |
+
+- JDBC -  API para conexão e execução de comandos SQL.
+
+- JSP -  Tecnologia para criação de páginas web dinâmicas.
+
+- MySQL Connector/J - Driver JDBC para MySQL.
+
+ 
+
+4. Configuração do Banco de Dados
+
+4.1. Conexão JDBC
+
+A conexão com o banco de dados é gerenciada pela classe `config.ConectaBanco`. Ela utiliza o driver JDBC do MySQL para estabelecer a conexão.
